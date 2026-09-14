@@ -1,0 +1,9 @@
+[install]
+exact = false
+peer = true
+
+[install.lockfile]
+save = true
+
+[test]
+coverage = false

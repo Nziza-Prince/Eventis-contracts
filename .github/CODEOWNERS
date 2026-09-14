@@ -1,0 +1,10 @@
+# The contract is the thing every client depends on. A careless rename here
+# breaks four codebases, including mobile builds already on people's phones.
+# Every change needs the tech lead.
+
+*                           @pac-cee
+
+# These are load-bearing beyond the usual.
+/packages/contracts/        @pac-cee
+/.github/                   @pac-cee
+/.changeset/                @pac-cee

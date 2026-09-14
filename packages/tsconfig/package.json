@@ -1,0 +1,21 @@
+{
+  "name": "@eventis/tsconfig",
+  "version": "0.1.0",
+  "description": "Shared TypeScript compiler baselines for Eventis",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Eventis-Rw/Eventis-contracts.git",
+    "directory": "packages/tsconfig"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "*.json"
+  ],
+  "scripts": {
+    "build": "echo no build",
+    "typecheck": "echo no typecheck"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "@eventis/tokens",
+  "version": "0.1.0",
+  "description": "Eventis design tokens \u2014 one palette, type scale and spacing scale for web and mobile",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Eventis-Rw/Eventis-contracts.git",
+    "directory": "packages/tokens"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tokens.css": "./tokens.css"
+  },
+  "files": [
+    "dist",
+    "tokens.css"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "tsc -b tsconfig.build.json && bun run src/emit-css.ts > tokens.css",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "rm -rf dist tokens.css *.tsbuildinfo"
+  },
+  "devDependencies": {
+    "@eventis/tsconfig": "workspace:*",
+    "typescript": "~5.9.3"
+  }
+}
