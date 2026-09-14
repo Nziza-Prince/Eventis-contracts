@@ -3,7 +3,11 @@
   "display": "Eventis React library",
   "extends": "./library.json",
   "compilerOptions": {
-    "lib": ["DOM", "DOM.Iterable", "ES2023"],
+    "lib": [
+      "DOM",
+      "DOM.Iterable",
+      "ES2023"
+    ],
     "jsx": "react-jsx"
   }
 }

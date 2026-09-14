@@ -10,7 +10,23 @@ import globals from 'globals';
  * not as style preference. If you cannot name the failure a rule prevents, it does not belong.
  */
 export default tseslint.config(
-  { ignores: ['dist/**', 'build/**', '.next/**', 'coverage/**', 'node_modules/**', '*.config.js'] },
+  {
+    // Build output, and the config files that configure the tooling itself — they are
+    // not in any tsconfig, so type-aware linting cannot parse them.
+    ignores: [
+      'dist/**',
+      'build/**',
+      '.next/**',
+      'coverage/**',
+      'node_modules/**',
+      'drizzle/**',
+      '**/*.config.js',
+      '**/*.config.mjs',
+      '**/*.config.cjs',
+      '**/.*.cjs',
+      '**/.*.js',
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
   importX.flatConfigs.recommended,
@@ -61,7 +77,9 @@ export default tseslint.config(
       'import-x/order': [
         'error',
         {
-          groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'index', 'type'],
+          // No separate 'type' group: a type import sorts with the module it comes from,
+          // which is where a reader looks for it.
+          groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'index'],
           'newlines-between': 'always',
           alphabetize: { order: 'asc', caseInsensitive: true },
         },

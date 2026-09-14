@@ -20,7 +20,7 @@
     "changeset": "changeset",
     "version": "changeset version && bun install --lockfile-only",
     "release": "bun run build && changeset publish",
-    "verify": "bun run lint && bun run typecheck && bun run depcruise && bun run depcruise:verify && bun test && bun run build",
+    "verify": "bun run build && bun run lint && bun run typecheck && bun run depcruise && bun run depcruise:verify && bun test",
     "depcruise:verify": "bash scripts/verify-boundaries.sh"
   },
   "devDependencies": {

@@ -1,6 +1,7 @@
+import type { ReactNode } from 'react';
+
 import { cn } from './cn.js';
 
-import type { ReactNode } from 'react';
 
 export interface ErrorStateProps {
   /** What failed. Specific. "Payout to Kigali Jazz failed", not "Something went wrong". */

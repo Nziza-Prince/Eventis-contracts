@@ -2,7 +2,8 @@
   "extends": "@eventis/tsconfig/react-library.json",
   "compilerOptions": {
     "outDir": "dist",
-    "rootDir": "src"
+    "rootDir": "src",
+    "composite": true
   },
   "references": [
     {
@@ -12,6 +13,12 @@
       "path": "../tokens/tsconfig.build.json"
     }
   ],
-  "include": ["src/**/*"],
-  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/emit-css.ts"]
+  "include": [
+    "src/**/*"
+  ],
+  "exclude": [
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/emit-css.ts"
+  ]
 }

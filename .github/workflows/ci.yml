@@ -19,6 +19,12 @@ jobs:
         with:
           bun-version: 1.4.2
       - run: bun install --frozen-lockfile
+
+      # Build first: type-aware linting of ui-web needs @eventis/contracts' declarations,
+      # which only exist once contracts is built.
+      - name: Build
+        run: bun run build
+
       - name: Lint
         run: bun run lint
       - name: Typecheck
@@ -29,8 +35,6 @@ jobs:
         run: bun run depcruise:verify
       - name: Test
         run: bun test
-      - name: Build
-        run: bun run build
       - name: Tokens CSS is in sync with the TypeScript source
         run: git diff --exit-code -- packages/tokens/tokens.css
 

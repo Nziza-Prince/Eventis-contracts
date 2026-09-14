@@ -1,6 +1,7 @@
+import type { ReactNode } from 'react';
+
 import { cn } from './cn.js';
 
-import type { ReactNode } from 'react';
 
 export interface EmptyStateProps {
   /** What is not here. A statement of fact, not an apology. */
